@@ -94,13 +94,21 @@ fn render_page(config: &OpenApiConfig, spec: &str) -> String {
         .clone()
         .unwrap_or_else(|| format!("{} - API Docs", laravel::config().app.name));
 
-    PAGE.replace("{{theme}}", &escape(&elements.theme))
+    // ` nonce="..."` on the page's `<script>` and `<style>` tags when the request has a CSP nonce.
+    let nonce = laravel::view::csp_nonce()
+        .map(|nonce| format!(" nonce=\"{}\"", escape(&nonce)))
+        .unwrap_or_default();
+    let system_theme = if elements.theme == "system" {
+        SYSTEM_THEME.replace("{{nonce}}", &nonce)
+    } else {
+        String::new()
+    };
+
+    PAGE.replace("{{nonce}}", &nonce)
+        .replace("{{theme}}", &escape(&elements.theme))
         .replace("{{title}}", &escape(&title))
         .replace("{{attributes}}", &attributes(elements))
-        .replace(
-            "{{system_theme}}",
-            if elements.theme == "system" { SYSTEM_THEME } else { "" },
-        )
+        .replace("{{system_theme}}", &system_theme)
         .replace("{{spec}}", &script_json(spec))
 }
 

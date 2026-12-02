@@ -177,6 +177,12 @@ OpenApiServiceProvider::new().view_api_docs(|user: User| async move { user.is_ad
 
 `ignore_default_routes()` leaves both routes out, so you can register `docs_ui` and `docs_json` on routes of your own.
 
+### Content Security Policy
+
+When the request has a CSP nonce, the UI page's `<script>` and `<style>` tags carry it as `nonce="..."`, including the `<script>` and the stylesheet `<link>` that load Stoplight Elements (as Laravel's Vite helper does for stylesheets). Without one, they have no `nonce` attribute. The nonce is Laravel Rust's per-request [`laravel::view::csp_nonce()`](https://docs.rs/laravel-rust/latest/laravel/view/fn.csp_nonce.html), which [laravel-csp](https://crates.io/crates/laravel-csp)'s middleware sets, or `laravel::view::use_csp_nonce(..)` in your own middleware. Scramble has no nonce setting.
+
+Scramble's inline `style` on the `<body>` is in the page's stylesheet instead, so the page has no inline styles. Stoplight Elements may add styles of its own at runtime; check your browser's console under a strict policy.
+
 ## Transformers
 
 Change the document or each operation after they're generated, as Scramble's transformers:

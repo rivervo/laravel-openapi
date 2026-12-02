@@ -7,10 +7,10 @@
     <meta name="color-scheme" content="{{theme}}">
     <title>{{title}}</title>
 
-    <script src="https://unpkg.com/@stoplight/elements@8.4.2/web-components.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/@stoplight/elements@8.4.2/styles.min.css">
+    <script{{nonce}} src="https://unpkg.com/@stoplight/elements@8.4.2/web-components.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/@stoplight/elements@8.4.2/styles.min.css"{{nonce}}>
 
-    <script>
+    <script{{nonce}}>
         const originalFetch = window.fetch;
 
         // intercept TryIt requests and add the XSRF-TOKEN header,
@@ -50,9 +50,12 @@
         };
     </script>
 
-    <style>
+    <style{{nonce}}>
         html, body { margin:0; height:100%; }
         body { background-color: var(--color-canvas); }
+        /* Scramble's inline `style` on the body, here so a Content Security Policy doesn't block it;
+         * `!important` keeps it ahead of other stylesheets, as an inline style is. */
+        body { height: 100vh !important; overflow-y: hidden !important; }
         /* issues about the dark theme of stoplight/mosaic-code-viewer using web component:
          * https://github.com/stoplightio/elements/issues/2188#issuecomment-1485461965
          */
@@ -76,11 +79,11 @@
         }
     </style>
 </head>
-<body style="height: 100vh; overflow-y: hidden">
+<body>
 <elements-api
     id="docs"
 {{attributes}}/>
-<script>
+<script{{nonce}}>
     (async () => {
         const docs = document.getElementById('docs');
         docs.apiDescriptionDocument = {{spec}};

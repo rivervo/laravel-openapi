@@ -1,6 +1,6 @@
 # OpenAPI for Laravel Rust
 
-`laravel-openapi` generates [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0) documentation for [Laravel Rust](https://crates.io/crates/laravel-rust) APIs. It is a port of [dedoc/scramble](https://github.com/dedoc/scramble): the document is built from your route table, served at `/docs/api.json`, rendered with [Stoplight Elements](https://stoplight.io/open-source/elements) at `/docs/api`, and exported with `openapi:export`.
+`laravel-openapi` generates [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.2) documentation for [Laravel Rust](https://crates.io/crates/laravel-rust) APIs. It is a port of [dedoc/scramble](https://github.com/dedoc/scramble): the document is built from your route table, served at `/docs/api.json`, rendered with [Stoplight Elements](https://stoplight.io/open-source/elements) at `/docs/api`, and exported with `openapi:export`.
 
 > [!NOTE]
 > This is a community package maintained by [Rivervo](https://github.com/rivervo), inspired by and ported from Scramble **v0.13.55**. It is not affiliated with Dedoc or an official Scramble package. It keeps Scramble's configuration keys, routes, command, security strategy and transformers, with Rust naming.
@@ -214,7 +214,7 @@ cargo test
 - **Request and response types are declared, not inferred.** See [What is inferred and what you declare](#what-is-inferred-and-what-you-declare).
 - **`remember_routes(&app)` is needed in `main`** for the web routes, because Laravel Rust 0.1 doesn't give the route table to handlers.
 - **Schemas come from `schemars`**, so they follow serde attributes (`rename`, `skip`, `flatten` and so on).
-- **The generated document is OpenAPI 3.1.0**, as Scramble's.
+- **The generated document says `"openapi": "3.1.2"`** (`laravel_openapi::OPENAPI_VERSION`), as Scramble 0.13.55's does.
 
 ## Not yet ported (planned for 0.2)
 

@@ -16,7 +16,7 @@
 - [Exporting the document](#exporting-the-document)
 - [Testing](#testing)
 - [Differences from Scramble](#differences-from-scramble)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## What is inferred and what you declare
@@ -52,7 +52,7 @@ Application::configure()
     })
 ```
 
-Laravel Rust 0.1 gives the route table to console commands but not to request handlers. So that `/docs/api` can see your routes, remember them in `main` after creating the application:
+Laravel Rust 0.2 gives the route table to console commands but not to request handlers. So that `/docs/api` can see your routes, remember them in `main` after creating the application:
 
 ```rust
 fn main() -> std::process::ExitCode {
@@ -218,11 +218,11 @@ cargo test
 ## Differences from Scramble
 
 - **Request and response types are declared, not inferred.** See [What is inferred and what you declare](#what-is-inferred-and-what-you-declare).
-- **`remember_routes(&app)` is needed in `main`** for the web routes, because Laravel Rust 0.1 doesn't give the route table to handlers.
+- **`remember_routes(&app)` is needed in `main`** for the web routes, because Laravel Rust 0.2 doesn't give the route table to handlers.
 - **Schemas come from `schemars`**, so they follow serde attributes (`rename`, `skip`, `flatten` and so on).
 - **The generated document says `"openapi": "3.1.2"`** (`laravel_openapi::OPENAPI_VERSION`), as Scramble 0.13.55's does.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - **Several APIs** (`Scramble::registerApi`): the `--api` option of `openapi:export` accepts only `default`.
 - **Automatic error responses** (`401`, `403`, `404`, `422` from middleware, authorization, model binding and validation) that Scramble adds.

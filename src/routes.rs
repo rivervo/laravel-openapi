@@ -72,7 +72,7 @@ fn key(config: &Config) -> usize {
 
 /// Remembers the application's route table so `/docs/api` and `/docs/api.json` can document it.
 ///
-/// Laravel Rust 0.1 gives the route table to console commands (`openapi:export` reads it
+/// Laravel Rust 0.2 gives the route table to console commands (`openapi:export` reads it
 /// itself), but not to request handlers. Call this once in `main`, after creating the
 /// application and before running it:
 ///

@@ -52,7 +52,7 @@ Application::configure()
     })
 ```
 
-Laravel Rust 0.2 gives the route table to console commands but not to request handlers. So that `/docs/api` can see your routes, remember them in `main` after creating the application:
+Laravel Rust 0.3 gives the route table to console commands but not to request handlers. So that `/docs/api` can see your routes, remember them in `main` after creating the application:
 
 ```rust
 fn main() -> std::process::ExitCode {
@@ -218,7 +218,7 @@ cargo test
 ## Differences from Scramble
 
 - **Request and response types are declared, not inferred.** See [What is inferred and what you declare](#what-is-inferred-and-what-you-declare).
-- **`remember_routes(&app)` is needed in `main`** for the web routes, because Laravel Rust 0.2 doesn't give the route table to handlers.
+- **`remember_routes(&app)` is needed in `main`** for the web routes, because Laravel Rust 0.3 doesn't give the route table to handlers.
 - **Schemas come from `schemars`**, so they follow serde attributes (`rename`, `skip`, `flatten` and so on).
 - **The generated document says `"openapi": "3.1.2"`** (`laravel_openapi::OPENAPI_VERSION`), as Scramble 0.13.55's does.
 

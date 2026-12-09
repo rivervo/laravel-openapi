@@ -36,6 +36,11 @@ struct Built {
     names: Option<UniqueName>,
 }
 
+/// The handler of the fallback Laravel Rust (0.3 and later) registers under the API prefix, which
+/// answers unknown API URIs with a JSON `404`. Laravel has no such route, so Scramble never lists
+/// it; a fallback the application declares itself replaces it and is documented as before.
+const FRAMEWORK_API_FALLBACK: &str = "laravel::routing::table::not_found";
+
 impl Generator {
     /// The routes the document describes: not the package's own, matching the route filter
     /// (`api_path` and `api_domain` by default), and not excluded by their declaration.
@@ -44,6 +49,7 @@ impl Generator {
         routes
             .iter()
             .filter(|route| !route.handler.starts_with("laravel_openapi::"))
+            .filter(|route| route.handler != FRAMEWORK_API_FALLBACK)
             .filter(|route| match &self.route_filter {
                 Some(filter) => filter(route),
                 None => {

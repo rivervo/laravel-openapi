@@ -228,3 +228,17 @@ async fn operation_ids_stay_unique() {
     assert_eq!(document["paths"]["/users"]["get"]["operationId"], "users.index");
     assert_eq!(document["paths"]["/posts/{post}"]["get"]["operationId"], "posts.index");
 }
+
+#[laravel::test(app = common::create)]
+async fn leaves_out_the_api_fallback_laravel_registers(app: Application) {
+    // Laravel Rust answers unknown API URIs with this fallback; Laravel has no such route.
+    assert!(
+        app.routes()
+            .iter()
+            .any(|route| route.uri == "/api/{fallback}" && route.handler == "laravel::routing::table::not_found")
+    );
+
+    let document = common::export(&app).await;
+
+    assert!(document["paths"].get("/{fallback}").is_none());
+}

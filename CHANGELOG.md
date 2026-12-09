@@ -4,6 +4,11 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-09
+
+- Requires laravel-rust 0.3 (`laravel-rust = "0.3"`; unified database API without sqlx, CSRF mismatches answered with 403); see the [laravel-rust upgrade guide](https://github.com/laravel/rust-framework/blob/v0.3.0/docs/upgrade.md) for the application side.
+- The document leaves out the fallback laravel-rust 0.3 registers under the API prefix (`/api/{fallback}`, a JSON `404` for unknown API URIs), as Laravel has no such route and Scramble never lists it. A fallback the application declares in its API routes replaces it and is documented as before.
+
 ## 0.2.0 — 2026-12-04
 
 - Requires laravel-rust 0.2. Its `laravel::db::migrations!` macro is now declared at module level (`laravel::db::migrations!(fn migrations = "...");`), so applications on laravel-rust 0.1 stay on the previous release.

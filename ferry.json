@@ -1,0 +1,12 @@
+{
+  "ports": "dedoc/scramble",
+  "parity": "partial",
+  "missing": [
+    "Automatic inference of request and response types from validation rules, form requests, resources and return statements",
+    "Several APIs (Scramble::registerApi)",
+    "Automatic error responses (401, 403, 404, 422)",
+    "Pagination responses for the framework's paginators",
+    "Scalar documentation UI",
+    "Extensions (custom type-to-schema and operation extensions)"
+  ]
+}

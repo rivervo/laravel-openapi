@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.6.0 — 2026-12-30
+
+- Requires laravel-rust 0.7 (`laravel-rust = "0.7"`). No code changes: the crate uses none of the APIs 0.6 and 0.7 changed. 0.7 still doesn't give request handlers the route table, so `remember_routes(&app)` is still needed. Applications on laravel-rust 0.5 keep using 0.5.x. Applications follow the [laravel-rust upgrade guide](https://github.com/laravel/rust-framework/blob/v0.7.0/docs/upgrade.md) (sections 0.6.0 and 0.7.0).
+
 ## 0.5.0 — 2026-12-24
 
 - Requires laravel-rust 0.5 (`laravel-rust = "0.5"`). The crate uses none of the APIs 0.5 changed, so its code doesn't change. Thanks @tpharaoh, #3. Applications on laravel-rust 0.4 keep using 0.4.x. 0.5 still doesn't give request handlers the route table, so `remember_routes(&app)` is still needed. Applications follow the [laravel-rust upgrade guide](https://github.com/laravel/rust-framework/blob/v0.5.0/docs/upgrade.md).
